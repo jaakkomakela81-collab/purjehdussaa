@@ -46,8 +46,12 @@
 
     .panel {
       background: #1e293b; border-top: 1px solid #334155; box-shadow: 0 -4px 15px rgba(0,0,0,.35); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
-      max-height: 68vh; overflow-y: auto; z-index: 1000;
+      max-height: 68vh; max-height: 68dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; z-index: 1000;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
     }
+    /* Paneelin osat eivät saa puristua: muuten asetusosion yläosa leikkautui piiloon eikä alaosan painikkeisiin
+       päässyt. Nyt koko paneeli vierittyy, kun sisältö ei mahdu näytölle. */
+    .panel > * { flex-shrink: 0; }
 
     .weather-card {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 4px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 6px;
@@ -93,13 +97,14 @@
     }
 
     .collapsible-controls {
-      display: flex; flex-direction: column; gap: 6px; max-height: 470px; opacity: 1; overflow: hidden; transition: max-height .35s ease, opacity .25s ease, margin .25s ease;
+      display: flex; flex-direction: column; gap: 6px; max-height: 1200px; opacity: 1; overflow: hidden; transition: max-height .35s ease, opacity .25s ease, margin .25s ease;
     }
     .collapsible-controls.collapsed { max-height: 0; opacity: 0; margin: 0; pointer-events: none; }
 
     .controls-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; width: 100%; }
     .controls-row.three { grid-template-columns: 1fr 1fr 1fr; }
     .field { display: flex; flex-direction: column; width: 100%; }
+    .controls-row > *, .field input, .field select { min-width: 0; } /* kapealla näytöllä kenttä ei saa venyä sarakkeen yli */
     .limit-summary { font-size: 10px; line-height: 1.35; border-radius: 6px; padding: 4px 8px; }
     .limit-summary:empty { display: none; }
     .limit-summary.warn { background: rgba(239, 68, 68, .15); border: 1px solid rgba(239, 68, 68, .45); color: #fca5a5; }
